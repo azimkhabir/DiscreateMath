@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Login</title>
+	<link rel="stylesheet" href="login.css">
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+	<script src="https://kit.fontawesome.com/a81368914c.js"></script>
+</head>
+<body>
+
+	<div class="container">
+		<div class="login-content">
+			<form action="MainPage.html" autocomplete="off" id="loginForm">
+
+				<img src="logo.png" alt="logo">
+				<h2 class="title" id="welcomeTitle"></h2>
+
+				<div class="input-div one">
+					<div class="i">
+						<i class="fas fa-user"></i>
+					</div>
+					<div class="div">
+						<h5>Insert Name</h5>
+						<input type="text" class="input" name="name" id="nameInput" required autocomplete="off">
+					</div>
+				</div>
+
+				<input type="submit" class="btn" value="Login">
+			</form>
+		</div>
+	</div>
+
+	<audio id="bgMusic" loop>
+		<source src="music.mp3" type="audio/mpeg">
+	</audio>
+
+	<script src="login.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Garden Logic Puzzle</title>
+  <link rel="stylesheet" href="MainPage.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bungee+Shade&display=swap" rel="stylesheet">
+   <header class="hero">
+    <div class="container">
+      <p class="eyebrow">DISCRETE STRUCTURES • PUZZLE 1</p>
+      <h1>🌱 Garden Logic Puzzle🌱 </h1>
+      <p class="subtitle">Determine the arrangement of five gardens based on 21 clues.</p>
+      <audio id="bgMusic" loop>
+	<source src="audio.mp3" type="audio/mpeg">
+</audio>
+    </div>
+  </header>
+</head>
+<body>
+  
+
+  <main class="container">
+    <section class="panel instructions">
+      <h2>How to Play</h2>
+      <ol>
+        <li>Each name has one garden. Choose the position of the garden (1 to 5).</li>
+        <li>Enter here <strong>4 type plants</strong> for each name. Each person plants exactly 4 types of plants.</li>
+        <li>Click <strong>Check Hint</strong> to see the number of correct answers for that name. A hint can only be used once for each name.</li>
+        <li>The hint only shows the correct count out of the 5 fields (1 position + 4 crops). It does not indicate which fields are incorrect.</li>
+        <li>When you're ready, press<strong>Submit Answer for All</strong>. The final result will show which parts are correct and which are incorrect. Once submitted, the answers are locked.</li>
+      </ol>
+      <div class="note">
+        <strong>Important noted:</strong> The original puzzle states that each person plants exactly 4 types of crops, not 5. That is why each box consists of 1 choice for the garden position plus 4 choices for the crops, resulting in 5 answer fields.
+      </div>
+    </section>
+
+    <section class="panel clues-panel">
+  <div class="clues-banner"></div>
+
+  <details>
+    <summary>View the 21 Clues</summary>
+    <ol class="clue-list">
+      <li>They grow 12 different varieties of plants.</li>
+      <li>Everybody grows exactly 4 different varieties.</li>
+      <li>Each variety is grown in at least one garden.</li>
+      <li>Only one variety is grown in 4 gardens.</li>
+      <li>Only one garden contains all 3 types of plants.</li>
+      <li>Only one garden contains all 4 varieties from the same category.</li>
+      <li>Bananas are grown only in the two gardens at the borders.</li>
+      <li>Abu's garden is in the middle and does not contain roses.</li>
+      <li>The person who grows hibiscus does not grow any vegetables.</li>
+      <li>The person who grows roses does not grow mustard greens.</li>
+      <li>The person who grows pegaga also grows wild betel leaf and okra.</li>
+      <li>The first garden contains rambutan and mango.</li>
+      <li>Papaya is grown in only two gardens.</li>
+      <li>Ahmad grows mustard greens and pegaga.</li>
+      <li>Lukman grows exactly two types of fruit.</li>
+      <li>Frangipani is grown in only two gardens.</li>
+      <li>Mango is grown in only one garden.</li>
+      <li>Only one garden adjacent to Zikri's garden contains okra.</li>
+      <li>Ahmad's garden is immediately to the left of Abu's garden.</li>
+      <li>Hakim is in the first garden, does not grow any vegetables, and does not grow roses.</li>
+      <li>Abu grows exactly three types of vegetables.</li>
+    </ol>
+  </details>
+</section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <h2>Your Answers</h2>
+          <p class="muted">Complete all five sections below.</p>
+        </div>
+        <div class="progress" id="progressText">0 / 25 fields completed</div>
+      </div>
+
+      <div id="peopleSections" class="people-grid"></div>
+
+      <div class="main-actions">
+        <button id="submitAllBtn" class="button button--telesto" type="button">
+  <span><span>✓ Submit All Answer </span></span>
+</button>
+
+<button id="resetBtn" class="button button--hati" type="button">
+  <span>↻ Reset Game</span>
+</button>
+      </div>
+      <div id="finalResults" aria-live="polite"></div>
+    </section>
+
+    <footer>Khabir ,Aiman ,mirza ,shah developer
+
+
+      <a href="about.html" class="btn">More Infomation</a>
+    </footer>
+  </main>
+
+  <script src="MainPage.js"></script>
+</body>
+</html>

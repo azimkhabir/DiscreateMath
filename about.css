@@ -1,0 +1,167 @@
+/* ==========================================================
+   ABOUT / THANK YOU PAGE
+   ========================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #fdf6f0 0%, #f7d9d3 50%, #e9b8b0 100%);
+    color: #3a2c2a;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ---------- Layout ---------- */
+
+.thankyou-page {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+/* ---------- Card ---------- */
+
+.thankyou-card {
+    background: #ffffff;
+    max-width: 620px;
+    width: 100%;
+    padding: 50px 45px;
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(170, 74, 68, 0.18);
+    text-align: center;
+    animation: fadeUp 1s ease both;
+}
+
+/* ---------- Text ---------- */
+
+.eyebrow {
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #aa4a44;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.title {
+    font-family: "Playfair Display", serif;
+    font-size: 2.2rem;
+    line-height: 1.3;
+    color: #3a2c2a;
+    margin-bottom: 30px;
+}
+
+.title span {
+    color: #aa4a44;
+    display: inline-block;
+    margin-top: 6px;
+}
+
+/* ---------- Photo ---------- */
+
+.photo-frame {
+    width: 220px;
+    height: 220px;
+    margin: 0 auto 30px;
+    border-radius: 50%;
+    padding: 6px;
+    background: linear-gradient(135deg, #aa4a44, #e9b8b0);
+    box-shadow: 0 10px 25px rgba(170, 74, 68, 0.25);
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    border: 4px solid #ffffff;
+}
+
+/* ---------- Message ---------- */
+
+.message {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #5a4643;
+    margin-bottom: 26px;
+}
+
+.signature {
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: #aa4a44;
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 0.85rem;
+    color: #7a6360;
+    background: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(4px);
+}
+
+/* ---------- Animation ---------- */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 500px) {
+    .thankyou-card {
+        padding: 35px 25px;
+    }
+
+    .title {
+        font-size: 1.6rem;
+    }
+
+    .photo-frame {
+        width: 170px;
+        height: 170px;
+    }
+
+    .message {
+        font-size: 0.95rem;
+    }
+}
+
+.btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: #daca3e;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      font-family: sans-serif;
+    }
+    .btn:hover {
+      background-color: #0056b3;
+    }
+
