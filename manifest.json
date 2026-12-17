@@ -1,0 +1,11 @@
+{
+  "name": "Garden Logic Puzzle",
+  "short_name": "Garden Puzzle",
+  "description": "Permainan logic puzzle Discrete Mathematics",
+  "start_url": "login.html",
+  "display": "standalone",
+  "background_color": "#f3f7f4",
+  "theme_color": "#176b4d",
+  "orientation": "portrait",
+  "icons": [{ "src": "logo.png", "sizes": "192x192", "type": "image/png" }, { "src": "logo.png", "sizes": "512x512", "type": "image/png" }]
+}

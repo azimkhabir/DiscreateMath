@@ -1,7 +1,7 @@
 /* ==========================================================
-   GARDEN LOGIC PUZZLE - JAVASCRIPT
+  GARDEN LOGIC PUZZLE - JAVASCRIPT
    ========================================================== */
-
+   
 // Senarai nama dan kedudukan taman sebenar berdasarkan clues.
 const people = [
   { name: "Hakim", position: 1 },
@@ -46,6 +46,15 @@ let gameSubmitted = false;
 const peopleSections = document.getElementById("peopleSections");
 const progressText = document.getElementById("progressText");
 const finalResults = document.getElementById("finalResults");
+
+// Tukar item bottom navigation mengikut bahagian yang sedang dilihat.
+const appNavItems = document.querySelectorAll(".app-nav-item[href^='#']");
+appNavItems.forEach(item => {
+  item.addEventListener("click", () => {
+    appNavItems.forEach(navItem => navItem.classList.remove("active"));
+    item.classList.add("active");
+  });
+});
 
 // Bina satu pilihan dropdown.
 function createOptions(items, placeholder) {

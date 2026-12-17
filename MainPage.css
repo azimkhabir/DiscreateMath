@@ -427,6 +427,84 @@ footer {
   padding: 10px 0 4px;
 }
 
+/* Mobile-app layout */
+@media (max-width: 700px) {
+  body { padding-bottom: 76px; }
+  .hero { padding: 42px 16px 34px; min-height: 220px; display: flex; align-items: center; }
+  .container { width: min(94%, 560px); }
+  .panel { padding: 16px; margin-bottom: 12px; border-radius: 14px; }
+  h1 { font-size: clamp(27px, 9vw, 38px); line-height: 1.1; }
+  .subtitle { font-size: 14px; }
+  .people-grid { grid-template-columns: 1fr; }
+  .plant-fields { grid-template-columns: 1fr; }
+  .section-heading { align-items: stretch; flex-direction: column; }
+  .progress { text-align: center; }
+  .person-top { align-items: flex-start; flex-direction: column; }
+  .hint-row { align-items: stretch; flex-direction: column; }
+  .button--pandora { max-width: none; width: 100%; }
+  .button--pandora span { text-align: center; }
+  .main-actions { display: grid; grid-template-columns: 1fr; }
+  .main-actions .button { width: 100%; font-size: 1rem; padding: 14px 12px; }
+  select { min-height: 48px; font-size: 16px; }
+  .clue-list { columns: 1; padding-left: 20px; }
+  .result-items { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 390px) { .result-items { grid-template-columns: 1fr; } }
+
+/* Fixed bottom navigation seperti aplikasi mobile */
+.app-bottom-nav {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  nav.app-bottom-nav {
+    position: fixed;
+    display: flex;
+    z-index: 20;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 68px;
+    padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
+    justify-content: space-around;
+    background: rgba(255, 255, 255, 0.96);
+    border-top: 1px solid #dce6df;
+    box-shadow: 0 -4px 18px rgba(24, 60, 42, 0.12);
+    backdrop-filter: blur(12px);
+  }
+
+  .app-nav-item {
+    min-width: 64px;
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 2px;
+    color: #718078;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: bold;
+    border-radius: 12px;
+  }
+
+  .app-nav-item.active,
+  .app-nav-item:active {
+    color: var(--green);
+    background: var(--green-soft);
+  }
+
+  .app-nav-icon {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    font-size: 21px;
+    line-height: 1;
+  }
+}
+
 /* ================================
    BASE BUTTON (WAJIB UNTUK ANIMASI)
    ================================ */

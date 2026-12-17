@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Garden Logic Puzzle</title>
+  <meta name="theme-color" content="#176b4d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="MainPage.css">
   <link href="https://fonts.googleapis.com/css2?family=Bungee+Shade&display=swap" rel="stylesheet">
    <header class="hero">
@@ -21,7 +24,7 @@
   
 
   <main class="container">
-    <section class="panel instructions">
+    <section class="panel instructions" id="homeSection">
       <h2>How to Play</h2>
       <ol>
         <li>Each name has one garden. Choose the position of the garden (1 to 5).</li>
@@ -35,7 +38,7 @@
       </div>
     </section>
 
-    <section class="panel clues-panel">
+    <section class="panel clues-panel" id="cluesSection">
   <div class="clues-banner"></div>
 
   <details>
@@ -66,7 +69,7 @@
   </details>
 </section>
 
-    <section class="panel">
+    <section class="panel" id="puzzleSection">
       <div class="section-heading">
         <div>
           <h2>Your Answers</h2>
@@ -96,6 +99,22 @@
     </footer>
   </main>
 
+  <nav class="app-bottom-nav" aria-label="App navigation">
+    <a href="#homeSection" class="app-nav-item active">
+      <span class="app-nav-icon">⌂</span><span>Home</span>
+    </a>
+    <a href="#cluesSection" class="app-nav-item">
+      <span class="app-nav-icon">?</span><span>Clues</span>
+    </a>
+    <a href="#puzzleSection" class="app-nav-item">
+      <span class="app-nav-icon">✎</span><span>Puzzle</span>
+    </a>
+    <a href="about.html" class="app-nav-item">
+      <span class="app-nav-icon">♡</span><span>About</span>
+    </a>
+  </nav>
+
   <script src="MainPage.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
