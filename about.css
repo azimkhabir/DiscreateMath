@@ -164,4 +164,29 @@ body {
     .btn:hover {
       background-color: #0056b3;
     }
+.button--telesto {
+  background: linear-gradient(110deg, #11998e, #38ef7d, #2193b0, #11998e);
+  background-size: 300% 100%;
+  animation: flow 4s linear infinite;
+  box-shadow: 0 6px 18px #11998e66;
+  text-shadow: 0 1px 3px #0008;
+}
+.button--telesto > span { mix-blend-mode: normal; }
+.button--telesto::before,
+.button--telesto::after { background: linear-gradient(90deg, #6a11cb, #ff4e9b); }
 
+/* ===== Reset button colors ===== */
+.button--hati,
+.button--hati:hover {
+  background: linear-gradient(110deg, #ff512f, #f09819, #dd2476, #ff512f);
+  background-size: 300% 100%;
+  animation: flow 4s linear infinite;
+  border-color: #7a1f3d;
+  color: #fff;
+  text-shadow: 0 1px 3px #0008;
+  box-shadow: 0 6px 18px #dd247666;
+}
+
+.button--telesto:disabled { animation: none; filter: grayscale(1); opacity: 0.6; cursor: not-allowed; }
+
+@keyframes flow { to { background-position: 300% 0; } }
