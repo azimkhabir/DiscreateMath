@@ -27,7 +27,43 @@
 					</div>
 				</div>
 
-				<input type="submit" class="btn" value="Login">
+				<!-- ===== Pilihan gambar muka ===== -->
+				<div class="photo-option">
+	<label class="skip-label">
+		<input type="checkbox" id="skipPhoto">
+		<span>Langkau gambar (guna nama sahaja)</span>
+	</label>
+
+	<div id="photoSection">
+		<div class="photo-buttons">
+			<label for="playerPhoto" class="photo-pick">
+				<i class="fas fa-image"></i> Pilih gambar
+			</label>
+			<button type="button" id="openCamera" class="photo-pick">
+				<i class="fas fa-camera"></i> Guna kamera
+			</button>
+		</div>
+
+		<input type="file" id="playerPhoto" accept="image/*" hidden>
+
+		<!-- Kamera -->
+		<div id="cameraBox" class="camera-box">
+			<video id="cameraVideo" autoplay playsinline></video>
+			<div class="camera-actions">
+				<button type="button" id="captureBtn" class="btn-capture">
+					<i class="fas fa-camera-retro"></i> Ambil gambar
+				</button>
+				<button type="button" id="closeCamera" class="btn-close">
+					Tutup
+				</button>
+			</div>
+		</div>
+
+		<img id="preview" alt="Pratonton" class="preview">
+	</div>
+</div>
+
+				<input type="submit" class="btn button--telesto" value="Login">
 			</form>
 		</div>
 	</div>
