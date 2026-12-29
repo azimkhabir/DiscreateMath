@@ -4,11 +4,11 @@
 
 // Senarai nama dan kedudukan taman sebenar berdasarkan clues.
 const people = [
-  { name: "Hakim", position: 1 },
-  { name: "Ahmad", position: 2 },
-  { name: "Abu", position: 3 },
-  { name: "Zikri", position: 4 },
-  { name: "Lukman", position: 5 }
+  { name: "HAKIM", position: 1 },
+  { name: "AHMAD", position: 2 },
+  { name: "ABU", position: 3 },
+  { name: "ZIKRI", position: 4 },
+  { name: "LUKMAN", position: 5 }
 ];
 
 // Kategori dan 12 jenis tanaman daripada soalan asal.
@@ -23,18 +23,18 @@ const allPlants = Object.values(plantGroups).flat();
 // Dua susunan tanaman Abu yang memenuhi 21 clues.
 const acceptedSolutions = [
   {
-    Hakim: ["Banana", "Rambutan", "Mango", "Hibiscus"],
-    Ahmad: ["Mustard greens", "Pegaga", "Wild betel leaf", "Okra"],
-    Abu: ["Mustard greens", "Wild betel leaf", "Okra", "Papaya"],
-    Zikri: ["Rose", "Jasmine", "Frangipani", "Wild betel leaf"],
-    Lukman: ["Banana", "Papaya", "Frangipani", "Wild betel leaf"]
+    HAKIM: ["Banana", "Rambutan", "Mango", "Hibiscus"],
+    AHMAD: ["Mustard greens", "Pegaga", "Wild betel leaf", "Okra"],
+    ABU: ["Mustard greens", "Wild betel leaf", "Okra", "Papaya"],
+    ZIKRI: ["Rose", "Jasmine", "Frangipani", "Wild betel leaf"],
+    LUKMAN: ["Banana", "Papaya", "Frangipani", "Wild betel leaf"]
   },
   {
-    Hakim: ["Banana", "Rambutan", "Mango", "Hibiscus"],
-    Ahmad: ["Mustard greens", "Pegaga", "Wild betel leaf", "Okra"],
-    Abu: ["Pegaga", "Wild betel leaf", "Okra", "Papaya"],
-    Zikri: ["Rose", "Jasmine", "Frangipani", "Wild betel leaf"],
-    Lukman: ["Banana", "Papaya", "Frangipani", "Wild betel leaf"]
+    HAKIM: ["Banana", "Rambutan", "Mango", "Hibiscus"],
+    AHMAD: ["Mustard greens", "Pegaga", "Wild betel leaf", "Okra"],
+    ABU: ["Pegaga", "Wild betel leaf", "Okra", "Papaya"],
+    ZIKRI: ["Rose", "Jasmine", "Frangipani", "Wild betel leaf"],
+    LUKMAN: ["Banana", "Papaya", "Frangipani", "Wild betel leaf"]
   }
 ];
 
@@ -95,12 +95,16 @@ function renderPeopleSections() {
         <span class="person-label">PERSON / GARDEN</span>
       </div>
 
-      <label class="field-label" for="position-${person.name}">
-        1. Garden Position
-      </label>
-      <select id="position-${person.name}" class="answer-field">
-        ${createOptions(["1", "2", "3", "4", "5"], "-- Select position --")}
-      </select>
+      <p class="field-label">1. Garden Position</p>
+      <div class="radio-group">
+        ${[1, 2, 3, 4, 5].map(n => `
+          <label class="radio-option">
+            <input type="radio" class="answer-field"
+                   name="position-${person.name}" value="${n}">
+            <span>${n}</span>
+          </label>
+        `).join("")}
+      </div> <!-- Tag penutup div yang tertinggal -->
 
       <div class="plant-fields">
         ${[1, 2, 3, 4].map(number => `
@@ -130,8 +134,9 @@ function renderPeopleSections() {
 
     animateNameInCard(card);
 
-    card.querySelectorAll("select").forEach(select => {
-      select.addEventListener("change", updateProgress);
+    // Ditukar daripada "select" kepada "select, input"
+    card.querySelectorAll("select, input").forEach(field => {
+      field.addEventListener("change", updateProgress);
     });
 
     document.getElementById(`hint-${person.name}`)
@@ -141,7 +146,10 @@ function renderPeopleSections() {
 
 // Ambil semua jawapan yang dimasukkan untuk satu nama.
 function getPlayerAnswer(name) {
-  const position = document.getElementById(`position-${name}`).value;
+  const checked = document.querySelector(
+    `input[name="position-${name}"]:checked`
+  );
+  const position = checked ? checked.value : "";
 
   const plants = [1, 2, 3, 4].map(number =>
     document.getElementById(`plant-${name}-${number}`).value
