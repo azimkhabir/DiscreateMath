@@ -44,6 +44,27 @@ body {
   color: white;
   text-align: center;
 }
+/* ===== Small sticky bar ===== */
+.top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  padding: 8px 16px;
+  text-align: center;
+  font-weight: bold;
+  color: white;
+  background: rgba(16, 83, 59, 0.95);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transform: translateY(-110%);
+  transition: transform 0.35s ease;
+  pointer-events: none;
+}
+
+.top-bar.show {
+  transform: translateY(0);
+}
 
 .eyebrow {
   margin: 0 0 8px;
@@ -237,6 +258,12 @@ select:focus {
 .clues-panel > * {
     position: relative;
     z-index: 1;
+}
+.person-card {
+  border: 3px solid var(--line);  /* was 1px */
+  border-radius: 13px;
+  padding: 16px;
+  background: #fff;
 }
 
 .hint-row {
@@ -759,3 +786,26 @@ footer {
 .popup-high h2 { color: #1f9c6f; }
 .popup-high .popup-score { color: #38d39f; }
 .popup-high .popup-close { background: #38d39f; }
+
+/* ===== Icon bila radio dipilih ===== */
+.radio-option input:checked + span {
+  font-size: 0; /* sorok nombor */
+  background: #fff6da;
+}
+
+.radio-option input:checked + span::after {
+  display: inline-block;
+  font-size: 22px;
+  line-height: 1.1;
+  animation: iconPop 0.5s cubic-bezier(.34,1.56,.64,1);
+}
+
+.radio-option input[value="1"]:checked + span::after { content: "🌻"; }
+.radio-option input[value="2"]:checked + span::after { content: "🦋"; }
+.radio-option input[value="3"]:checked + span::after { content: "🐝"; }
+.radio-option input[value="4"]:checked + span::after { content: "🍄"; }
+.radio-option input[value="5"]:checked + span::after { content: "🐞"; }
+
+@keyframes iconPop {
+  from { transform: scale(0) rotate(-180deg); }
+}
