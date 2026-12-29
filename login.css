@@ -156,3 +156,164 @@ body {
 
 .title .letters.fall  { animation: fall 3s; }
 .title .letters.hover { animation: jump 0.7s; }
+
+.btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: #daca3e;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      font-family: sans-serif;
+    }
+    .btn:hover {
+      background-color: #0056b3;
+    }
+.button--telesto {
+  background: linear-gradient(110deg, #18e4d3, #15ed68, #0cbce8, #06c7b7);
+  background-size: 300% 100%;
+  animation: flow 4s linear infinite;
+  box-shadow: 0 6px 18px #11998e66;
+  text-shadow: 0 1px 3px #0008;
+}
+.button--telesto > span { mix-blend-mode: normal; }
+.button--telesto::before,
+.button--telesto::after { background: linear-gradient(90deg, #6a11cb, #ff4e9b); }
+
+/* ===== Reset button colors ===== */
+.button--hati,
+.button--hati:hover {
+  background: linear-gradient(110deg, #ff512f, #e09934, #94174f, #f5310a);
+  background-size: 300% 100%;
+  animation: flow 4s linear infinite;
+  border-color: #7a1f3d;
+  color: #fff;
+  text-shadow: 0 1px 3px #0008;
+  box-shadow: 0 6px 18px #dd247666;
+}
+
+.button--telesto:disabled { animation: none; filter: grayscale(1); opacity: 0.6; cursor: not-allowed; }
+
+@keyframes flow { to { background-position: 300% 0; } }
+
+/* ===== Pilihan gambar muka ===== */
+.photo-option {
+	margin: 10px 0 5px;
+	text-align: left;
+}
+
+.skip-label {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 0.9rem;
+	color: #666;
+	cursor: pointer;
+	margin-bottom: 10px;
+}
+
+.skip-label input {
+	width: 16px;
+	height: 16px;
+	accent-color: #38d39f;
+	cursor: pointer;
+}
+
+#photoSection {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+}
+
+.photo-pick {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 16px;
+	border: 2px dashed #38d39f;
+	border-radius: 10px;
+	color: #32be8f;
+	font-size: 0.9rem;
+	cursor: pointer;
+	transition: .3s;
+}
+
+.photo-pick:hover {
+	background: #eafff7;
+}
+
+.preview {
+	display: none;
+	width: 100px;
+	height: 100px;
+	object-fit: cover;
+	border-radius: 50%;
+	border: 3px solid #38d39f;
+	box-shadow: 0 6px 18px rgba(56, 211, 159, 0.3);
+}
+
+.preview.show {
+	display: block;
+}
+/* ===== Butang pilihan gambar / kamera ===== */
+.photo-buttons {
+	display: flex;
+	gap: 10px;
+	flex-wrap: wrap;
+	justify-content: center;
+}
+
+.camera-box {
+	display: none;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+	margin-top: 10px;
+}
+
+.camera-box.show {
+	display: flex;
+}
+
+#cameraVideo {
+	width: 100%;
+	max-width: 260px;
+	border-radius: 12px;
+	border: 3px solid #38d39f;
+	background: #000;
+}
+
+.camera-actions {
+	display: flex;
+	gap: 10px;
+}
+
+.btn-capture,
+.btn-close {
+	padding: 8px 16px;
+	border: none;
+	border-radius: 20px;
+	font-family: 'Poppins', sans-serif;
+	font-size: 0.85rem;
+	cursor: pointer;
+	transition: .3s;
+}
+
+.btn-capture {
+	background: linear-gradient(to right, #32be8f, #38d39f);
+	color: #fff;
+}
+
+.btn-capture:hover {
+	background-position: right;
+}
+
+.btn-close {
+	background: #eee;
+	color: #555;
+}
+
+.btn-close:hover {
+	background: #ddd;
+}
