@@ -190,3 +190,50 @@ body {
 .button--telesto:disabled { animation: none; filter: grayscale(1); opacity: 0.6; cursor: not-allowed; }
 
 @keyframes flow { to { background-position: 300% 0; } }
+/* ===== Kad lebih cantik ===== */
+.thankyou-card {
+    background: #fffdf3;
+    border: 4px solid #1b1b2f;
+    border-radius: 0;
+    box-shadow: 8px 8px 0 #1b1b2f;
+}
+
+/* ===== Gambar bergerak (marquee) ===== */
+.marquee {
+    overflow: hidden;
+    margin: 0 0 30px;
+    padding: 18px 0;
+    background: #ffb3c7;
+    border-top: 4px dashed #1b1b2f;
+    border-bottom: 4px dashed #1b1b2f;
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: slide 16s linear infinite;
+}
+
+.marquee-track img {
+    width: 180px;
+    height: 220px;
+    margin-right: 16px;
+    object-fit: cover;
+    background: #fff;
+    padding: 8px 8px 24px; /* gaya polaroid */
+    border: 3px solid #1b1b2f;
+    box-shadow: 5px 5px 0 #1b1b2f;
+    transform: rotate(-3deg);
+    transition: transform 0.3s;
+}
+
+.marquee-track img:nth-child(even) { transform: rotate(3deg); }
+.marquee-track img:hover { transform: rotate(0) scale(1.06); }
+
+@keyframes slide {
+    to { transform: translateX(-50%); }
+}
+
+@media (max-width: 500px) {
+    .marquee-track img { width: 135px; height: 170px; }
+}
