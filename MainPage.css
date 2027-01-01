@@ -242,22 +242,62 @@ select:focus {
     background-position: center;
     background-repeat: no-repeat;
     position: relative;
+    /* JANGAN tambah min-height besar di sini — boleh push dropdown keluar */
 }
 
-/* overlay putih supaya teks clue senang baca */
 .clues-panel::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: rgba(255, 255, 255, 0.85);
-    border-radius: inherit;
-    z-index: 0;
+    display: none;
 }
 
-/* pastikan content di atas overlay */
+/* Content di atas + shadow — TAPI jangan kena form element */
 .clues-panel > * {
     position: relative;
     z-index: 1;
+    color: #fff;
+    text-shadow:
+        0 0 4px #000,
+        0 0 4px #000,
+        2px 2px 0 #000,
+        -1px -1px 0 #000;
+}
+
+/* === BESARKAN TEKS SAHAJA === */
+.clues-panel p,
+.clues-panel span,
+.clues-panel li,
+.clues-panel label,
+.clues-panel h1,
+.clues-panel h2,
+.clues-panel h3,
+.clues-panel h4,
+.clues-panel .clue-text {
+    font-size: 1.25rem;
+    line-height: 1.6;
+}
+
+/* === GAMBAR KEKAL SAIZ ASAL === */
+
+
+/* === DROPDOWN / FORM: jangan hilang, jangan putih atas putih === */
+.clues-panel select,
+.clues-panel option,
+.clues-panel input,
+.clues-panel button,
+.clues-panel .dropdown,
+.clues-panel .action-dropdown {
+    color: #000;              /* reset — elak teks putih atas putih */
+    text-shadow: none;        /* reset shadow */
+    font-size: 1rem;          /* sederhana, bukan 1.25rem */
+    position: relative;
+    z-index: 2;               /* pastikan di atas overlay/anak lain */
+    visibility: visible;
+    opacity: 1;
+    display: inline-block;    /* atau block ikut asal — jangan none */
+}
+
+/* Pastikan panel tak potong dropdown */
+.clues-panel {
+    overflow: visible;        /* kalau ada overflow:hidden di CSS lain, override */
 }
 .person-card {
   border: 3px solid var(--line);  /* was 1px */
@@ -808,4 +848,47 @@ footer {
 
 @keyframes iconPop {
   from { transform: scale(0) rotate(-180deg); }
+}
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+.pixel-ticker {
+    overflow: hidden;
+    background: #1a1c2c;
+    border-top: 4px solid #000;
+    border-bottom: 4px solid #000;
+    box-shadow:
+        inset 0 0 0 2px #5d275d,
+        inset 0 0 0 4px #ef7d57;
+    padding: 12px 0;
+}
+
+.pixel-ticker__track {
+    display: inline-flex;
+    gap: 24px;
+    white-space: nowrap;
+    animation: pixel-scroll 20s linear infinite;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #f4f4f4;
+    text-shadow: 2px 2px 0 #000;
+}
+
+.pixel-ticker__track span:nth-child(odd) {
+    color: #ef7d57;
+}
+
+.pixel-ticker__track span:nth-child(even) {
+    color: #29adff;
+}
+
+@keyframes pixel-scroll {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* pause bila hover */
+.pixel-ticker:hover .pixel-ticker__track {
+    animation-play-state: paused;
 }
