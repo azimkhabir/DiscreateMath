@@ -258,3 +258,26 @@ document.body.appendChild(topBar);
 window.addEventListener("scroll", () => {
   topBar.classList.toggle("show", hero.getBoundingClientRect().bottom < 0);
 }, { passive: true });
+
+// ===== Notifikasi selepas login =====
+if (localStorage.getItem("showNotice") === "yes") {
+  localStorage.removeItem("showNotice"); // keluar sekali sahaja
+
+  const notice = document.createElement("div");
+  notice.className = "reset-overlay";
+  notice.innerHTML = `
+    <div class="reset-box" role="dialog" aria-modal="true">
+      <div class="reset-icon">📜</div>
+      <h2>Welcome!</h2>
+      <p>Please open the 21 clues to answer the game.</p>
+      <button type="button" class="reset-yes">Open 21 Clues</button>
+    </div>`;
+  document.body.appendChild(notice);
+
+  notice.querySelector("button").onclick = () => {
+    notice.remove();
+    const clues = document.querySelector(".clues-panel details");
+    clues.open = true; // buka senarai clues
+    clues.scrollIntoView({ behavior: "smooth" });
+  };
+}
