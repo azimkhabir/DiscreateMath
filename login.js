@@ -106,7 +106,8 @@ window.addEventListener("DOMContentLoaded", () => {
   $("closeCamera").addEventListener("click", stopCamera);
 
   // 6. Save name and photo
-  $("loginForm").addEventListener("submit", () => {
+  ("loginForm").addEventListener("submit", () => {
+    localStorage.setItem("showNotice", "yes"); // tambah baris ini
     localStorage.setItem("playerName", nameInput.value.trim());
     if (photoData) localStorage.setItem("playerPhoto", photoData);
     else localStorage.removeItem("playerPhoto");
